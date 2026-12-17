@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelson Tovar Solorzano | IT Systems Administration & Security Compliance</title>
+<meta name="description" content="Nelson Tovar Solorzano: IT Systems Administrator and Security Compliance Lead in Vancouver, BC. 7+ years of Linux infrastructure across AWS and GCP, SOC 2 Type 2 program leadership.">
+<meta property="og:title" content="Nelson Tovar Solorzano | IT & Security Compliance">
+<meta property="og:description" content="IT Systems Administrator and Security Compliance Lead, Vancouver, BC. Linux, AWS, GCP, SOC 2 Type 2.">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1720; --ink-2:#3b4654; --ink-3:#6b7684;
+    --paper:#fbfaf7; --card:#ffffff; --line:#e6e2da;
+    --accent:#0f5e6b; --accent-soft:#e7f0f1;
+    --max:1040px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .brand{font-weight:600;font-size:15px;text-decoration:none;letter-spacing:-.01em}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav ul a{text-decoration:none;font-size:14px;color:var(--ink-2)}
+  nav ul a:hover{color:var(--accent)}
+
+  /* hero */
+  header.hero{padding:96px 0 72px;border-bottom:1px solid var(--line)}
+  .hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:18px 0 22px}
+  .hero .role{font-size:clamp(18px,2.2vw,22px);color:var(--ink-2);max-width:720px;line-height:1.5}
+  .hero .role strong{color:var(--ink);font-weight:600}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--ink-2)}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:8px;font-size:14.5px;font-weight:500;text-decoration:none;transition:.15s}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{background:var(--accent)}
+  .btn.ghost{border:1px solid var(--ink);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn svg{width:16px;height:16px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .stat{padding:30px 28px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:30px;letter-spacing:-.02em;font-weight:700}
+  .stat span{font-size:13.5px;color:var(--ink-3)}
+
+  section{padding:84px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:36px}
+  .sec-head h2{font-size:28px;letter-spacing:-.02em;font-weight:650;line-height:1.2}
+  .grid2{display:grid;grid-template-columns:220px 1fr;gap:40px}
+  .lead{font-size:18px;color:var(--ink-2);max-width:720px}
+  .lead p+p{margin-top:16px}
+
+  /* experience */
+  .job{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:30px 0;border-top:1px solid var(--line)}
+  .job:first-of-type{border-top:0;padding-top:0}
+  .job .when{font-size:14px;color:var(--ink-3)}
+  .job .when b{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:2px}
+  .job h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+  .job .org{color:var(--accent);font-weight:500;font-size:15px;margin:2px 0 14px}
+  .job ul{list-style:none}
+  .job li{position:relative;padding-left:20px;color:var(--ink-2);margin:8px 0}
+  .job li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1.5px;background:var(--accent)}
+
+  /* capabilities */
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+  .cap .icon{width:38px;height:38px;border-radius:9px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:16px}
+  .cap .icon svg{width:19px;height:19px;stroke:var(--accent)}
+  .cap h3{font-size:16px;font-weight:600;margin-bottom:8px}
+  .cap p{font-size:14.5px;color:var(--ink-2);margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;background:#f3f1ec;border:1px solid var(--line);border-radius:5px;padding:3px 8px;color:var(--ink-2)}
+
+  /* credentials */
+  .creds{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .cred{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:22px 24px}
+  .cred .k{margin-bottom:8px}
+  .cred h3{font-size:16.5px;font-weight:600}
+  .cred p{font-size:14.5px;color:var(--ink-2);margin-top:4px}
+  .badge{display:inline-block;font-size:11.5px;font-weight:500;border-radius:4px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+  .badge.prog{background:var(--accent-soft);color:var(--accent)}
+  .badge.lapsed{background:#f1eee8;color:var(--ink-3)}
+
+  /* contact */
+  .contact{background:var(--ink);color:#fff;border:0}
+  .contact .mono{color:#8fa3b3}
+  .contact h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;font-weight:700;line-height:1.1;max-width:640px;margin:16px 0 18px}
+  .contact p{color:#c3ccd5;max-width:560px}
+  .contact .btn.primary{background:#fff;color:var(--ink)}
+  .contact .btn.primary:hover{background:var(--accent-soft)}
+  .contact .btn.ghost{border-color:#fff;color:#fff}
+  footer{background:var(--ink);color:#8fa3b3;font-size:13px;padding:22px 0;border-top:1px solid #243140}
+
+  @media (max-width:860px){
+    nav ul{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .stat{padding:22px 16px}
+    .stat b{font-size:22px}
+    .stat span{display:block;line-height:1.4;margin-top:4px}
+    .sec-head,.grid2,.job{grid-template-columns:1fr;gap:12px}
+    .caps{grid-template-columns:1fr}
+    .creds{grid-template-columns:1fr}
+    header.hero{padding:64px 0 52px}
+    section{padding:60px 0}
+  }
+  @media print{
+    nav,.cta{display:none}
+    body{background:#fff;font-size:12px}
+    section,header.hero{padding:22px 0}
+    .contact{background:#fff;color:var(--ink)}
+    .contact p{color:var(--ink-2)}
+    footer{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Nelson Tovar Solorzano</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="mono">IT Systems Administration · Security &amp; Compliance</div>
+    <h1>Nelson Tovar<br>Solorzano</h1>
+    <p class="role"><strong>IT Systems Administrator and Security Compliance Lead</strong> with 7+ years of Linux infrastructure experience across AWS and GCP. I keep systems reliable, documented and audit-ready.</p>
+    <div class="meta">
+      <span class="chip"><span class="dot"></span>Vancouver, BC</span>
+      <span class="chip">English · Spanish</span>
+      <span class="chip">SOC 2 Type 2</span>
+      <span class="chip">AWS · GCP · Linux</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/nelson-tovar-solorzano-wellington" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn ghost" href="https://github.com/ntovarsolorzano" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>7+ yrs</b><span>Linux infrastructure</span></div>
+    <div class="stat"><b>AWS · GCP</b><span>Multi-cloud operations</span></div>
+    <div class="stat"><b>SOC 2</b><span>Type 2 audit program lead</span></div>
+    <div class="stat"><b>EN · ES</b><span>Fully bilingual</span></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap grid2">
+    <div><div class="mono">01 · About</div></div>
+    <div class="lead">
+      <p>I'm a systems administrator who also owns the compliance work. At a remote-first software talent firm, I run day-to-day IT operations and act as the company's compliance program manager. I lead the SOC 2 Type 2 audit program from evidence collection through auditor review.</p>
+      <p>My background runs from wireless research at ESPOL University in Ecuador to production Linux, cloud security reviews, and business continuity planning. I care about clear documentation, least-privilege access, and support that gets people back to work quickly.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="mono">02 · Experience</div>
+      <h2>Where I've worked</h2>
+    </div>
+
+    <div class="job">
+      <div class="when"><b>Current</b>Vancouver, BC · Remote-first</div>
+      <div>
+        <h3>IT Systems Administrator &amp; Security Compliance Lead</h3>
+        <div class="org">Hatch Innovations Canada</div>
+        <ul>
+          <li>Lead the company's SOC 2 Type 2 audit program as de facto Compliance Program Manager, coordinating evidence, policies and auditor requests.</li>
+          <li>Own business continuity and disaster recovery: run tabletop exercises, revise BCP/DR policies and document results for audit.</li>
+          <li>Perform security reviews of Google Cloud environments, including IAM reviews of storage access and documented firewall risk acceptance.</li>
+          <li>Produce the system description, network diagrams and AI security awareness training used across the organization.</li>
+          <li>Administer Linux infrastructure and internal systems alongside ongoing compliance monitoring.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><b>Ongoing</b>Vancouver, BC · Managua, Nicaragua</div>
+      <div>
+        <h3>Owner &amp; Operator</h3>
+        <div class="org">GC Pro General Contractor Ltd. · GC Pro Logistics</div>
+        <ul>
+          <li>Run two small businesses across Canada and Nicaragua, covering operations, client quoting and invoicing.</li>
+          <li>Build internal tools to automate quoting, invoicing and purchase records.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><b>Earlier</b>Engineering &amp; research</div>
+      <div>
+        <h3>Earlier roles</h3>
+        <div class="org">Power Tech Engineers · Wireframereality · ESPOL University</div>
+        <ul>
+          <li>Wireless research at ESPOL University in Guayaquil, Ecuador.</li>
+          <li>Technical roles at Power Tech Engineers and Wireframereality.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="mono">03 · Capabilities</div>
+      <h2>What I bring to a team</h2>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+        <h3>Infrastructure &amp; Cloud</h3>
+        <p>Linux server administration and cloud operations across AWS and Google Cloud.</p>
+        <div class="tags"><span class="tag">Linux</span><span class="tag">Fedora</span><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Docker</span></div>
+      </div>
+      <div class="cap">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Security &amp; Compliance</h3>
+        <p>Audit programs, policies, risk documentation and cloud access reviews.</p>
+        <div class="tags"><span class="tag">SOC 2 Type 2</span><span class="tag">BCP / DR</span><span class="tag">IAM reviews</span><span class="tag">Risk acceptance</span><span class="tag">Vendor risk</span></div>
+      </div>
+      <div class="cap">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div>
+        <h3>Automation</h3>
+        <p>Configuration management and scripting to remove repetitive work.</p>
+        <div class="tags"><span class="tag">Ansible</span><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">Docker</span></div>
+      </div>
+      <div class="cap">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Observability</h3>
+        <p>Dashboards and centralized logging to spot problems early.</p>
+        <div class="tags"><span class="tag">Grafana</span><span class="tag">Loki</span></div>
+      </div>
+      <div class="cap">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><path d="M17 8h4M19 6v4"/></svg></div>
+        <h3>Identity &amp; Service Desk</h3>
+        <p>Hands-on practicum experience with directory services and ticketing.</p>
+        <div class="tags"><span class="tag">Active Directory</span><span class="tag">Entra ID</span><span class="tag">ServiceNow</span></div>
+      </div>
+      <div class="cap">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>Communication</h3>
+        <p>Clear documentation, procedures and training for technical and non-technical audiences.</p>
+        <div class="tags"><span class="tag">English</span><span class="tag">Spanish</span><span class="tag">Technical writing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="mono">04 · Credentials</div>
+      <h2>Education &amp; certifications</h2>
+    </div>
+    <div class="creds">
+      <div class="cred">
+        <div class="mono k">Education</div>
+        <h3>Cybersecurity Risk Management <span class="badge prog">In progress</span></h3>
+        <p>CCTB, Vancouver. Incident response planning, vendor risk assessment, MITRE ATT&amp;CK mapping and vulnerability scanning.</p>
+      </div>
+      <div class="cred">
+        <div class="mono k">Research</div>
+        <h3>ESPOL University</h3>
+        <p>Guayaquil, Ecuador. Wireless research.</p>
+      </div>
+      <div class="cred">
+        <div class="mono k">Certification</div>
+        <h3>Cisco CCNA <span class="badge lapsed">Previously held</span></h3>
+        <p>Routing, switching and network fundamentals.</p>
+      </div>
+      <div class="cred">
+        <div class="mono k">Certification</div>
+        <h3>Oracle Cloud Associate <span class="badge lapsed">Previously held</span></h3>
+        <p>Oracle Cloud Infrastructure fundamentals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="mono">05 · Contact</div>
+    <h2>Looking for reliable IT and compliance support?</h2>
+    <p>I'm open to IT, systems administration and security compliance roles in the Vancouver area. The best way to reach me is LinkedIn.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/nelson-tovar-solorzano-wellington" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ntovarsolorzano" target="_blank" rel="noopener">View GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Nelson Tovar Solorzano · Vancouver, BC</div>
+</footer>
+
+</body>
+</html>
